@@ -1,0 +1,55 @@
+[dependencies]
+
+# HTTP Framework
+axum = { version = "0.8", features = ["ws"] }
+
+# Asynchronous Runtime
+tokio = { version = "1", features = ["full"] }
+
+# Database
+sqlx = { version = "0.8", features = [
+    "runtime-tokio-rustls",
+    "postgres",
+    "uuid",
+    "chrono",
+    "migrate",
+    "macros"
+] }
+
+# Serialization / JSON
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# uuid
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Date and Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Environment
+dotenvy = "0.15"
+
+# Error Handling
+thiserror = "2.0"
+
+# HTTP Middleware
+tower-http = { version = "0.6", features = ["cors", "trace" ] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter" ] }
+
+# Password Hashing
+argon2 = "0.5"
+
+# JWT
+jsonwebtoken = "9"
+
+# OpenAPI & Scalar Docs
+utoipa = { version = "6", features = ["axum_extras", "uuid", "chrono"] }
+utoipa-scalar = { version = "0.4", features = ["axum"] }
+
+[package]
+name = "chat_ws"
+version = "0.1.0"
+edition = "2021"

@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: chat-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: chat123
+      POSTGRES_DB: chat_ws
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d chat_ws" ]
+      interval: 5s
+      timeout: 30s
+      retries: 5
+
+  chat-ws:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: chat_ws
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      APP_NAME: chat_ws
+      APP_ENV: production
+      APP_HOST: 0.0.0.0
+      APP_PORT: 3000
+      DATABASE_URL: postgres://postgres:chat123@postgres:5432/chat_ws
+      JWT_SECRET: ${JWT_SECRET}
+
+volumes:
+  postgres_data:
